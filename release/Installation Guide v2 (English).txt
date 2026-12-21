@@ -1,0 +1,108 @@
+LAUNCHPAD X ON AKAI MPC: MANUAL INSTALLATION
+============================================
+
+WHAT YOU NEED
+- MPC firmware 3.11 or newer. The profile does NOT work on 3.10.x (tested on an MPC Live II with 3.10.1).
+- Developer Mode enabled on the MPC (SSH access).
+- The MPC and your computer on the same network. You need the MPC's IP address.
+
+WHICH FILES
+From the "Launchpad X" folder:
+    launchpadX.ini    required
+    launchpadX.lua    required
+    README.md         description of the buttons, no need to copy
+Do not rename the folder or the files.
+
+WHERE TO PUT THEM
+
+MPC Live III (internal SSD):
+    /nvme/MPC Documents/Devices/Launchpad X/
+
+MPC Live II (internal storage):
+    /sdcard/MPC Documents/Devices/Launchpad X/
+
+The result should look like this:
+    MPC Documents
+      Devices
+        Launchpad X
+          launchpadX.ini
+          launchpadX.lua
+
+If a "Launchpad X" folder is already there, save a copy of it to your computer first.
+
+METHOD 1: an SFTP program (FileZilla, Cyberduck, WinSCP)
+1. Connect: protocol SFTP, host = your MPC's IP address, user root, port 22.
+2. Open the folder above. If the Devices folder does not exist, create it.
+3. Drag the whole "Launchpad X" folder into it.
+
+METHOD 2: command line (Terminal on Mac, PowerShell on Windows)
+Open a terminal in the folder that contains the "Launchpad X" folder.
+Replace IP with your MPC's address.
+
+MPC Live III:
+    ssh root@IP "mkdir -p '/nvme/MPC Documents/Devices'"
+    scp -r "Launchpad X" "root@IP:/nvme/MPC Documents/Devices/"
+
+MPC Live II:
+    ssh root@IP "mkdir -p '/sdcard/MPC Documents/Devices'"
+    scp -r "Launchpad X" "root@IP:/sdcard/MPC Documents/Devices/"
+
+AFTER COPYING
+1. On the MPC, turn on: Preferences > Enhancements > Unverified Controller Scripts.
+2. Save your project, then turn the MPC off and on again.
+3. Connect the Launchpad X to the MPC's USB port.
+
+UNINSTALL
+Delete the "Launchpad X" folder from Devices and restart the MPC.
+
+WHAT HAS BEEN TESTED
+The profile has been tested in use on an MPC Live III with firmware 3.11.0.14 (beta).
+It has not yet been tested on an MPC Live II with firmware 3.11.
+
+
+=====================================================================
+VERSION 2: Performance mode (light waves, note grid)
+=====================================================================
+
+What's new
+- SHIFT (Capture MIDI) + Custom turns the mode on and off. The logo turns pink.
+- Drum tracks: every hit launches a coloured wave across the pads, in the colour
+  of the pad you hit.
+- Melodic tracks: the 8x8 grid works as one continuous scale (in C major the
+  bottom row is C D E F G A B C, and each next row starts a fourth higher).
+  Set the scale and key on the MPC (Pad Grid).
+  Up/Down arrows = octave, Left/Right arrows = row step (3 = fourth, 4 = fifth).
+  Every press sends out rainbow waves in random colours.
+  While a pad is held it keeps sending new waves; release it and they fade out.
+- After the scripts restart, the mode is off: turn it on again.
+
+Performance Session (Performance on, press Session)
+- A pad launches a clip and a rainbow ring spreads from it.
+- Right buttons 1-7 launch scenes (a wave from the button) and show the scene colour.
+- The bottom pad row holds track buttons. The bottom right button switches them:
+  Stop (green), Mute (yellow), Solo (blue), Arm (red). A press sends a wave upwards.
+- Playing clips all cycle quickly through the rainbow together.
+- Scene 8 and clip row 8 are not visible in this mode; Mixer does not open.
+
+In all modes
+- In Session the scene buttons show the scene colour: dim = has clips, bright = playing,
+  flashing = waiting. In the Mixer overlay the right column colours are unchanged.
+- While SHIFT (Capture MIDI) is held, each transport button on the right has its own colour.
+
+How to install version 2
+1. Take the files from the "Launchpad X v2" folder: launchpadX.ini and launchpadX.lua.
+2. Copy them to the MPC, into the same folder as version 1:
+   - MPC Live III:  /nvme/MPC Documents/Devices/Launchpad X/
+   - MPC Live II:   /sdcard/MPC Documents/Devices/Launchpad X/   (needs firmware 3.11)
+   Use the same copy methods as above (SFTP or scp).
+   The old files are replaced. If you like, save a copy of version 1 first.
+3. Reload the scripts: restart the MPC, or run
+   systemctl restart acvs  (an unsaved project is lost, so save it first).
+4. Unverified Controller Scripts must be turned on on the MPC
+   (Preferences > Enhancements).
+
+Buttons in detail: "Launchpad X MPC - Buttons v2 (English).pdf", pages 7-8.
+
+Automatic installation of version 2: LaunchpadX-MPC-Installer-v2.dmg (Mac) and
+LaunchpadX-MPC-Setup-v2.exe (Windows). They check for firmware 3.11+, back up
+the old profile and ask before restarting the scripts.

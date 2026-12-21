@@ -1,0 +1,4 @@
+.DS_Store
+installer/build/
+installer/dist/
+tmp/
