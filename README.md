@@ -31,3 +31,7 @@ Developer Mode (SSH) and **Preferences → Enhancements → Unverified Controlle
 - `installer/src/`: installer build, `python3 -I installer/src/build.py && python3 -I installer/src/dmg.py` (macOS, `makensis`).
 - `docs/`: installation guides and PDF generators.
 - `tools/smoke_test.py`: offline check with a mocked MPC API (`pip install lupa`).
+
+## License
+
+[MIT](LICENSE)
