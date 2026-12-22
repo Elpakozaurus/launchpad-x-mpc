@@ -4,9 +4,12 @@ fail() { echo "ОШИБКА: $1"; exit "${2:-1}"; }
 
 VFILE=$(ls /usr/share/Akai/*/VERSION 2>/dev/null | sed -n 1p)
 [ -n "$VFILE" ] || fail "это не похоже на автономный MPC: версия прошивки не найдена" 2
-VER=$(sed -n 1p "$VFILE" | tr -d '\r ')
-MAJOR=${VER%%.*}; REST=${VER#*.}; MINOR=${REST%%.*}
-case "$MAJOR$MINOR" in ''|*[!0-9]*) fail "не удалось разобрать версию прошивки: $VER" 2;; esac
+VER=$(sed -n 1p "$VFILE" | tr -d '\r ' | sed 's/^[^0-9]*//')
+MAJOR=${VER%%.*}; MINOR=0
+case "$VER" in *.*) REST=${VER#*.}; MINOR=${REST%%.*};; esac
+[ -n "$MINOR" ] || MINOR=0
+case "$MAJOR" in ''|*[!0-9]*) fail "не удалось разобрать версию прошивки: '$VER'" 2;; esac
+case "$MINOR" in *[!0-9]*) fail "не удалось разобрать версию прошивки: '$VER'" 2;; esac
 echo "Прошивка MPC: $VER"
 if [ "$MAJOR" -lt 3 ] || { [ "$MAJOR" -eq 3 ] && [ "$MINOR" -lt 11 ]; }; then
     fail "нужна прошивка 3.11 или новее. Ничего не изменено." 3
