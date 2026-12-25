@@ -514,6 +514,9 @@ local noteOctaveSize = 7;
 -- (roots seen on pads 0, 7, 14, 16, 23), so a bank advances 14 degrees, not 16.
 local noteBankSteps = 14;
 local noteMaxDegree = 3 * noteBankSteps + 13;
+-- Force numbers its Pad Grid differently: an 8x8 grid, virtual pad x + 8 * y is degree
+-- x + gridStep * y. nil = the MPC bank layout above. Found from the root colours.
+local gridStep = nil;
 
 local function noteMaxOctave()
     return math.max(0, (noteMaxDegree - 7 - noteRowStep * 7) // noteOctaveSize);
@@ -524,6 +527,10 @@ local function padForOffset(offset)
         local x = (offset % 4) + (offset // 32) * 4;
         local y = ((offset % 16) // 4) + ((offset // 16) % 2) * 4;
         local degree = math.min(noteMaxDegree, noteOctave * noteOctaveSize + x + noteRowStep * y);
+        if gridStep then
+            local row = math.min(7, degree // gridStep);
+            return row * 8 + math.min(7, degree - row * gridStep);
+        end
         return (degree // noteBankSteps) * 16 + degree % noteBankSteps;
     end
     return quadrantBank[offset // 16 + 1] * 16 + offset % 16;
@@ -556,6 +563,30 @@ local function padColourValue(index)
         if colour then seenPadColours[index] = colour; end
     end
     return seenPadColours[index];
+end
+
+-- Returns the row step and scale length of an 8x8 Pad Grid whose pads of the root colour match
+-- it exactly, or nothing (MPC bank layout, or colours not available).
+local function detectPadGrid()
+    local colours = {};
+    for index = 0, 63 do
+        colours[index] = readColour(function() return mpc.controlSurface.pads.virtual[index].Colour.value; end);
+        if not colours[index] then return nil; end
+    end
+    for length = 5, 12 do
+        for step = 1, 7 do
+            local match = true;
+            for index = 0, 63 do
+                local root = (index % 8 + step * (index // 8)) % length == 0;
+                if root ~= (colours[index] == colours[0]) then
+                    match = false;
+                    break;
+                end
+            end
+            if match then return step, length; end
+        end
+    end
+    return nil;
 end
 
 local function probePadColours()
@@ -801,6 +832,17 @@ local function applyDrumMode()
         releaseHeldPads();
         waveBase, drumLedCache, waves = {}, {}, {};
         log("pad layout = " .. (noteMode and "scale grid, row step " .. noteRowStep or "drum banks"));
+    end
+    if noteMode then
+        local step, length = detectPadGrid();
+        if step ~= gridStep or (length or 7) ~= noteOctaveSize then
+            releaseHeldPads();
+            gridStep, noteOctaveSize = step, length or 7;
+            noteMaxDegree = step and (7 + 7 * step) or (3 * noteBankSteps + 13);
+            noteOctave = math.max(0, math.min(noteMaxOctave(), noteOctave));
+            waveBase, drumLedCache, waves = {}, {}, {};
+            log("MPC pad grid = " .. (step and ("8x8, row step " .. step .. ", scale of " .. length) or "banks"));
+        end
     end
     local wantDrum = isDrumTrack();
     if wantDrum ~= drumActive then

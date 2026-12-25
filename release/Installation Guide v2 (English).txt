@@ -15,6 +15,9 @@ Do not rename the folder or the files.
 
 WHERE TO PUT THEM
 
+Akai Force (SD card; the folder is called Force Documents):
+    /sdcard/Force Documents/Devices/Launchpad X/
+
 MPC Live III (internal SSD):
     /nvme/MPC Documents/Devices/Launchpad X/
 
@@ -57,7 +60,8 @@ Delete the "Launchpad X" folder from Devices and restart the MPC.
 
 WHAT HAS BEEN TESTED
 The profile has been tested in use on an MPC Live III with firmware 3.11.0.14 (beta).
-It has not yet been tested on an MPC Live II with firmware 3.11.
+Version 2.1.2 has been tested on an Akai Force with firmware 3.11.0.12 (notes in Performance mode).
+It has not yet been confirmed on an MPC Live II with firmware 3.11.
 
 
 =====================================================================

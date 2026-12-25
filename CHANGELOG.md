@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.2 (2026-12-25)
+- Akai Force: notes in Performance mode are now in the right order. Its Pad Grid numbers the pads as one 8x8 grid;
+  the script recognises this from the root pad colours. Confirmed on a Force. Test: `tools/pad_grid_test.py`.
+- Installers install to `Force Documents` on a Force.
+
 ## 2.1.1 (2026-12-22)
 - Installers: the firmware check (3.11 or newer, including 4.x) is more robust; test in `tools/test_version_check.sh`. The profile itself is unchanged.
 

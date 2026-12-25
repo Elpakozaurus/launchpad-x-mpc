@@ -17,11 +17,11 @@ fi
 
 # Where to install: an existing copy wins, then the internal SSD, then other drives.
 DOCS=""
-for d in "/nvme/MPC Documents" "/sdcard/MPC Documents" /media/*/"MPC Documents"; do
+for d in "/sdcard/Force Documents" /media/*/"Force Documents" "/nvme/MPC Documents" "/sdcard/MPC Documents" /media/*/"MPC Documents"; do
     [ -d "$d/Devices/Launchpad X" ] && { DOCS="$d"; break; }
 done
 if [ -z "$DOCS" ]; then
-    for d in "/nvme/MPC Documents" "/sdcard/MPC Documents" /media/*/"MPC Documents"; do
+    for d in "/sdcard/Force Documents" /media/*/"Force Documents" "/nvme/MPC Documents" "/sdcard/MPC Documents" /media/*/"MPC Documents"; do
         [ -d "$d" ] && { DOCS="$d"; break; }
     done
 fi

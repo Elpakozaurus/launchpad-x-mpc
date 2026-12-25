@@ -15,6 +15,9 @@ LAUNCHPAD X НА AKAI MPC: РУЧНАЯ УСТАНОВКА
 
 КУДА ПОЛОЖИТЬ
 
+Akai Force (SD-карта; папка называется Force Documents):
+    /sdcard/Force Documents/Devices/Launchpad X/
+
 MPC Live III (внутренний SSD):
     /nvme/MPC Documents/Devices/Launchpad X/
 
@@ -57,7 +60,8 @@ MPC Live II:
 
 ЧТО ПРОВЕРЕНО
 Профиль проверен в работе на MPC Live III с прошивкой 3.11.0.14 (бета).
-На MPC Live II с прошивкой 3.11 он ещё не проверялся.
+Версия 2.1.2 проверена на Akai Force с прошивкой 3.11.0.12 (ноты в Performance).
+На MPC Live II с прошивкой 3.11 работа ещё не подтверждена.
 
 
 =====================================================================

@@ -1,10 +1,11 @@
 # Launchpad X for Akai MPC
 
-A controller script that lets a **Novation Launchpad X** drive a standalone **Akai MPC** (MPC 3.11 or newer): clip
+A controller script that lets a **Novation Launchpad X** drive a standalone **Akai MPC** or **Akai Force** (MPC 3.11 or newer): clip
 launching, mixer, faders and Q-Links, notes and 64-pad drum rack, and a **Performance** mode with light waves.
 
 Unofficial project. Not affiliated with or endorsed by Akai Professional, inMusic or Novation; product names belong to
-their owners. Tested on an MPC Live III with MPC OS 3.11.0.14 (beta). Use at your own risk and back up your project.
+their owners. Tested on an MPC Live III with MPC OS 3.11.0.14 (beta); notes in Performance mode
+also on an Akai Force with 3.11.0.12. Use at your own risk and back up your project.
 
 ## Download
 
@@ -27,7 +28,8 @@ Developer Mode (SSH) and **Preferences → Enhancements → Unverified Controlle
 
 ## Repository layout
 
-- `Launchpad X/`: the profile (`launchpadX.ini`, `launchpadX.lua`); goes to `MPC Documents/Devices/Launchpad X/`.
+- `Launchpad X/`: the profile (`launchpadX.ini`, `launchpadX.lua`); goes to `MPC Documents/Devices/Launchpad X/`
+  (`Force Documents/Devices/Launchpad X/` on Force).
 - `installer/src/`: installer build, `python3 -I installer/src/build.py && python3 -I installer/src/dmg.py` (macOS, `makensis`).
 - `docs/`: installation guides and PDF generators.
 - `tools/smoke_test.py`: offline check with a mocked MPC API (`pip install lupa`).
