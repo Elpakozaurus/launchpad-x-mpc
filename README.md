@@ -13,8 +13,8 @@ also on an Akai Force with 3.11.0.12. Use at your own risk and back up your proj
 |---|---|
 | [Mac installer (DMG)](release/LaunchpadX-MPC-Installer-v2.dmg) | installs over SSH; never tested on a clean Mac, ad-hoc signed |
 | [Windows installer (EXE)](release/LaunchpadX-MPC-Setup-v2.exe) | installs over SSH; never tested on a real Windows PC |
-| [Manual installation](<release/Installation Guide v2 (English).txt>) | copy two files to the MPC yourself |
-| [Buttons guide (PDF)](<release/Launchpad X MPC - Buttons v2 (English).pdf>) | 8 pages with diagrams |
+| [Manual installation](<release/INSTALL_EN.txt>) | copy two files to the MPC yourself |
+| [Buttons guide (PDF)](<release/BUTTONS_EN.pdf>) | 8 pages with diagrams |
 
 Developer Mode (SSH) and **Preferences → Enhancements → Unverified Controller Scripts** are required.
 
@@ -23,7 +23,7 @@ Developer Mode (SSH) and **Preferences → Enhancements → Unverified Controlle
 Скрипт, который подключает **Novation Launchpad X** к автономному **Akai MPC** (прошивка 3.11 и новее): клипы, микшер,
 фейдеры и Q-Link, ноты и 64 драм-пэда, режим **Performance** со световыми волнами. Неофициальный проект.
 
-Файлы: [инструкция по установке](<release/Инструкция по установке v2.txt>), [кнопки (PDF)](<release/Launchpad X MPC - кнопки v2.pdf>),
+Файлы: [инструкция по установке](<release/INSTALL_RU.txt>), [кнопки (PDF)](<release/BUTTONS_RU.pdf>),
 [установщик Mac](release/LaunchpadX-MPC-Installer-v2.dmg), [установщик Windows](release/LaunchpadX-MPC-Setup-v2.exe).
 
 ## Repository layout

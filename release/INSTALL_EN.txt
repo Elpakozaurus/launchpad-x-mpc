@@ -105,7 +105,7 @@ How to install version 2
 4. Unverified Controller Scripts must be turned on on the MPC
    (Preferences > Enhancements).
 
-Buttons in detail: "Launchpad X MPC - Buttons v2 (English).pdf", pages 7-8.
+Buttons in detail: "BUTTONS_EN.pdf", pages 7-8.
 
 Automatic installation of version 2: LaunchpadX-MPC-Installer-v2.dmg (Mac) and
 LaunchpadX-MPC-Setup-v2.exe (Windows). They check for firmware 3.11+, back up

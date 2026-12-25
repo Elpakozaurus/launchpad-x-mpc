@@ -104,7 +104,7 @@ Performance Session (Performance включён, нажать Session)
 4. На MPC должна быть включена настройка Unverified Controller Scripts
    (Preferences → Enhancements).
 
-Кнопки подробно: «Launchpad X MPC - кнопки v2.pdf», страницы 7–8.
+Кнопки подробно: «BUTTONS_RU.pdf», страницы 7–8.
 
 Автоматическая установка версии 2: LaunchpadX-MPC-Installer-v2.dmg (Mac) и
 LaunchpadX-MPC-Setup-v2.exe (Windows). Они проверяют прошивку 3.11+, делают

@@ -92,4 +92,4 @@ SHIFT (Capture MIDI) + Custom включает/выключает режим. Л
 - 8-я сцена и 8-я строка клипов не видны, Mixer в этом режиме не открывается.
 
 Обычный Session при выключенном Performance отличается от версии 1 только цветами кнопок сцен и SHIFT-кнопок.
-Установщики версии 2: LaunchpadX-MPC-Installer-v2.dmg и LaunchpadX-MPC-Setup-v2.exe; кнопки — «Launchpad X MPC - кнопки v2.pdf».
+Установщики версии 2: LaunchpadX-MPC-Installer-v2.dmg и LaunchpadX-MPC-Setup-v2.exe; кнопки — «BUTTONS_RU.pdf».

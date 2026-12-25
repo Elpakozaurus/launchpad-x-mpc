@@ -26,7 +26,7 @@ with open(app / "Contents" / "Info.plist", "wb") as f:
                    "CFBundleExecutable": "launcher", "CFBundlePackageType": "APPL",
                    "CFBundleShortVersionString": "2.0", "CFBundleVersion": "1"}, f)
 
-(STAGE / "Как запустить.txt").write_text("""Launchpad X для Akai MPC (прошивка 3.11 и новее)
+(STAGE / "HOW_TO_RUN.txt").write_text("""Launchpad X для Akai MPC (прошивка 3.11 и новее)
 
 1. На MPC включите Developer Mode. MPC и компьютер должны быть в одной сети.
 2. Откройте "Launchpad X Installer".
